@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevHub: Quiz & Weather Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                        darkBorder: '#334155'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-darkBorder bg-white/80 dark:bg-darkCard/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-layer-group text-lg"></i>
+                </div>
+                <span class="text-xl font-bold bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">MitsHub</span>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-darkBorder">
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm">
+                    <i class="fa-solid fa-brain mr-2"></i>Interactive Quiz
+                </button>
+                <button onclick="switchTab('weather')" id="tab-weather" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-cloud-sun mr-2"></i>Weather Dashboard
+                </button>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-darkBorder flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                <i id="theme-icon" class="fa-solid fa-moon text-slate-600 dark:text-yellow-400"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================= QUIZ APP SECTION ================= -->
+        <section id="section-quiz" class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h1 class="text-3xl font-extrabold tracking-tight mb-2">Timed Knowledge Challenge</h1>
+                <p class="text-slate-600 dark:text-slate-400">Test your expertise across categories, race against the 15-second timer per question, and record your high scores on the local leaderboard.</p>
+            </div>
+
+            <!-- Quiz Main Container -->
+            <div class="max-w-2xl mx-auto bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-darkBorder shadow-xl overflow-hidden">
+                
+                <!-- Screen 1: Configuration / Start Screen -->
+                <div id="quiz-start-screen" class="p-8 space-y-6 animate-fade">
+                    <div class="space-y-4">
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Choose Category:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="selectCategory('tech')" id="cat-tech" class="category-btn p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-medium text-left transition flex items-center justify-between">
+                                <span><i class="fa-solid fa-code mr-2"></i> Web & Tech</span>
+                                <i class="fa-solid fa-check-circle"></i>
+                            </button>
+                            <button onclick="selectCategory('science')" id="cat-science" class="category-btn p-4 rounded-xl border-2 border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 font-medium text-left transition flex items-center justify-between">
+                                <span><i class="fa-solid fa-flask mr-2"></i> Science</span>
+                                <i class="fa-solid fa-circle text-slate-400 dark:text-slate-600"></i>
+                            </button>
+                            <button onclick="selectCategory('general')" id="cat-general" class="category-btn p-4 rounded-xl border-2 border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 font-medium text-left transition flex items-center justify-between">
+                                <span><i class="fa-solid fa-globe mr-2"></i> General</span>
+                                <i class="fa-solid fa-circle text-slate-400 dark:text-slate-600"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Enter Your Challenger Name:</label>
+                        <input type="text" id="challenger-name" placeholder="e.g. CodeNinja" maxlength="20" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    </div>
+
+                    <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold shadow-lg shadow-indigo-500/30 transition transform active:scale-95">
+                        <i class="fa-solid fa-play mr-2"></i>Start Challenge
+                    </button>
+
+                    <!-- Leaderboard Preview Toggle -->
+                    <div class="pt-4 border-t border-slate-200 dark:border-darkBorder flex justify-between items-center">
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Local Leaderboard Records</span>
+                        <button onclick="toggleLeaderboardModal(true)" class="text-sm font-semibold text-indigo-500 hover:text-indigo-600">
+                            <i class="fa-solid fa-trophy mr-1"></i>View High Scores
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Screen 2: Active Question Screen -->
+                <div id="quiz-play-screen" class="p-8 hidden space-y-6 animate-fade">
+                    <!-- Top stats bar -->
+                    <div class="flex items-center justify-between text-sm font-medium text-slate-500 dark:text-slate-400">
+                        <span id="question-progress">Question 1 of 5</span>
+                        <div class="flex items-center space-x-2 text-indigo-500 font-bold">
+                            <i class="fa-solid fa-star"></i>
+                            <span id="live-score">0 pts</span>
+                        </div>
+                    </div>
+
+                    <!-- Timer Bar -->
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="timer-bar" class="bg-indigo-500 h-full w-full transition-all duration-1000 linear"></div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="space-y-4">
+                        <h2 id="question-title" class="text-xl font-bold text-slate-900 dark:text-white">Loading question...</h2>
+                        <div id="options-container" class="space-y-3">
+                            <!-- Dynamically generated options -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen 3: Results & Review Screen -->
+                <div id="quiz-result-screen" class="p-8 hidden space-y-6 animate-fade text-center">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-3xl shadow-inner">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold">Challenge Completed!</h2>
+                        <p class="text-slate-600 dark:text-slate-400" id="final-stats-text">You scored 0 out of 50 possible points.</p>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-darkBorder max-h-48 overflow-y-auto text-left space-y-3" id="review-container">
+                        <!-- Detailed review items will be populated here -->
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button onclick="resetQuizApp()" class="flex-1 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition">
+                            <i class="fa-solid fa-rotate-right mr-2"></i>Play Again
+                        </button>
+                        <button onclick="toggleLeaderboardModal(true)" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/20 transition">
+                            <i class="fa-solid fa-trophy mr-2"></i>Leaderboard
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= WEATHER DASHBOARD SECTION ================= -->
+        <section id="section-weather" class="space-y-6 hidden">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h1 class="text-3xl font-extrabold tracking-tight mb-2">Async Weather Dashboard</h1>
+                <p class="text-slate-600 dark:text-slate-400">Search any global city for live meteorological conditions and 5-day forecasts powered by Open-Meteo REST API.</p>
+            </div>
+
+            <!-- Search Bar & Recent Chips -->
+            <div class="max-w-xl mx-auto space-y-4">
+                <div class="flex space-x-2">
+                    <div class="relative flex-grow">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="city-input" placeholder="Search city (e.g. London, Tokyo, New York)..." class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    </div>
+                    <button onclick="handleWeatherSearch()" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/20 transition">
+                        Search
+                    </button>
+                </div>
+
+                <!-- Recent Searches Chips Container -->
+                <div id="recent-searches-container" class="flex flex-wrap gap-2 items-center text-sm">
+                    <span class="text-slate-500 dark:text-slate-400 font-medium mr-1">Recent:</span>
+                    <!-- Dynamically populated chips -->
+                </div>
+            </div>
+
+            <!-- Weather Display Main Card -->
+            <div id="weather-display-area" class="max-w-3xl mx-auto mt-8 hidden space-y-6 animate-fade">
+                <!-- Current Conditions Card -->
+                <div class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-darkBorder shadow-xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 text-indigo-500/10 dark:text-indigo-500/5 text-9xl pointer-events-none">
+                        <i id="bg-weather-icon" class="fa-solid fa-cloud-sun"></i>
+                    </div>
+                    <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                        <div class="space-y-1">
+                            <h2 id="weather-city-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">-</h2>
+                            <p id="weather-country-title" class="text-slate-500 dark:text-slate-400 font-medium">-</p>
+                            <p id="weather-condition-text" class="text-lg font-semibold text-indigo-600 dark:text-indigo-400 pt-2">-</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div id="main-weather-icon-container" class="text-5xl sm:text-6xl text-amber-500">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <div>
+                                <span id="weather-temp-val" class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">--°C</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra Weather Metrics -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-100 dark:border-darkBorder">
+                        <div class="flex items-center space-x-3 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-200/60 dark:border-darkBorder/60">
+                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Humidity</p>
+                                <p id="weather-humidity-val" class="text-sm font-bold text-slate-800 dark:text-slate-200">--%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-200/60 dark:border-darkBorder/60">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Wind Speed</p>
+                                <p id="weather-wind-val" class="text-sm font-bold text-slate-800 dark:text-slate-200">-- km/h</p>
+                            </div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 flex items-center space-x-3 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-200/60 dark:border-darkBorder/60">
+                            <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Coordinates</p>
+                                <p id="weather-coords-val" class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">--, --</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Day Forecast -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center">
+                        <i class="fa-solid fa-calendar-days text-indigo-500 mr-2"></i> 5-Day Outlook
+                    </h3>
+                    <div id="forecast-container" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <!-- Forecast cards populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Skeleton / Initial State -->
+            <div id="weather-loading" class="max-w-xl mx-auto text-center py-16 hidden">
+                <div class="inline-block w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-slate-600 dark:text-slate-400 font-medium">Fetching meteorological data...</p>
+            </div>
+            
+            <div id="weather-error" class="max-w-xl mx-auto bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 p-4 rounded-xl text-center hidden">
+                <i class="fa-solid fa-circle-exclamation mr-2"></i><span id="weather-error-text">City not found. Please try another query.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= LEADERBOARD MODAL ================= -->
+    <div id="leaderboard-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden animate-fade">
+        <div class="bg-white dark:bg-darkCard w-full max-w-md rounded-2xl border border-slate-200 dark:border-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="p-6 border-b border-slate-200 dark:border-darkBorder flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center">
+                    <i class="fa-solid fa-trophy text-amber-500 mr-2"></i> High Scores Leaderboard
+                </h3>
+                <button onclick="toggleLeaderboardModal(false)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-3 flex-grow" id="leaderboard-list">
+                <!-- Populated items -->
+            </div>
+
+            <div class="p-4 border-t border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-slate-900 flex justify-between items-center">
+                <button onclick="clearLeaderboard()" class="text-sm font-semibold text-rose-500 hover:text-rose-600 transition">
+                    <i class="fa-solid fa-trash mr-1"></i> Clear Leaderboard
+                </button>
+                <button onclick="toggleLeaderboardModal(false)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-darkBorder py-6 text-center text-sm text-slate-500">
+        <p>DevHub Interactive Quiz & Weather Dashboard &bull; Powered by Open-Meteo & Tailwind CSS</p>
+    </footer>
+    
+</body>
+</html>
